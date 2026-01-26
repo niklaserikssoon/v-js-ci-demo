@@ -41,3 +41,15 @@ jobs:
       # behövs ej för vanilla JavaScript men ska konfigureras här när det används
       #- name: Build project
       #  run: npm run build
+
+      # Kör tester med kodtäckning
+      - name: Run tests with coverage
+        run: npm test -- --coverage
+
+      # Ladda upp coverage till GitHub
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+        fail_ci_if_error: false
+        env:
+        token: $ secrets.CODECOV_TOKEN 
